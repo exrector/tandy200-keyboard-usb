@@ -41,7 +41,7 @@ unsigned long lastEvent[9][8];
 bool prev[9][8];
 bool shiftPhysical  = false;
 bool bracketShifted = false;
-bool keyboardLocked = true;  // по умолчанию заблокировано пока не считаем NUM
+bool keyboardLocked = true;  // по умолчанию заблокировано — включается только при нажатой кнопке NUM
 
 void setup() {
   Keyboard.begin();
@@ -50,11 +50,11 @@ void setup() {
   memset(prev, false, sizeof(prev));
   memset(lastEvent, 0, sizeof(lastEvent));
 
-  // Читаем начальное физическое состояние NUM
+  // Читаем начальное физическое состояние NUM: нажата = работает, отпущена = заблокировано
   pinMode(PA[NUM_PA], OUTPUT);
   digitalWrite(PA[NUM_PA], LOW);
   delayMicroseconds(10);
-  keyboardLocked = (digitalRead(KR[NUM_KR]) == HIGH);  // HIGH = не нажата = заблокировано
+  keyboardLocked = (digitalRead(KR[NUM_KR]) == HIGH);  // HIGH (не нажата) = заблокировано
   pinMode(PA[NUM_PA], INPUT_PULLUP);
 }
 
